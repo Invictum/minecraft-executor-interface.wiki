@@ -10,3 +10,6 @@
 `v0.3`
 * web channel
 * commands execution via cron expression
+
+`v0.4`
+* YML backend (unlock quick start scenario)
