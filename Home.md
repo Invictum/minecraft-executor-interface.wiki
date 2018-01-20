@@ -1,7 +1,7 @@
 # Table of Contents
-[Description](#description)
-[Examples of using](#examples-of-using)
-[Third Example](#third-example)
+1. [Description](#description)
+2. [Examples of using](#examples-of-using)
+3. [Third Example](#third-example)
 
 Description
 ----
