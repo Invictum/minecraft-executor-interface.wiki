@@ -1,4 +1,5 @@
-# Table of Contents
+Table of Contents
+----
 1. [Description](#description)
 2. [Examples of using](#examples-of-using)
 3. [Third Example](#third-example)
