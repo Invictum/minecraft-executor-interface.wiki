@@ -2,7 +2,8 @@ Table of Contents
 ----
 1. [Description](#description)
 2. [Examples of using](#examples-of-using)
-3. [Installation and Configuration](#installation-and-configuration)
+3. [Conditions](#conditions)
+4. [Installation and Configuration](#installation-and-configuration)
 
 Description
 ----
@@ -55,21 +56,21 @@ POST http://minecraft.host:9090/api
  ]
 }
 ```
-This will teleport Simon to zero position in case if he is online and there are 2 players online in total. Refer to [Condition](#condition) section for more details.
+This will teleport Simon to zero position in case if he is online and there are 2 players online in total. Refer to [Conditions](#conditions) section for more details.
 
 There is no any limitation what commands to execute. If you are able to emit some command with server console you are also may entrust this job to MEI. Even if command is provided by external plugin.
 
-Condition
+Conditions
 ----
 TBD
 
 Installation and configuration
 ----
-Copy latest version of MEI plugin to your server plugins folder. On next launch of your server, MEI will generate default config file at plugins/MEI/config.yml. To change MEI behaviour just update config file and restart your server.
+Copy latest version of MEI plugin to your server plugins directory. On next launch of your server, MEI will generate default config file at `plugins/MEI/config.yml`. To change MEI behaviour just update config file and restart your server.
  
-Backend
+### Backend
 Backend is a special storage where MEI keep command for future execution. It occurs when command is supplied with condition that doesn't meet.
- 
+
 To configure backend refer to backend section in configuration. There are 3 options available here.
 Memory keeps commands in JVM memory. It does not require special configuration. But use it with caution - all stored tasks will be lost on server restart
 # Memory backend configuration
