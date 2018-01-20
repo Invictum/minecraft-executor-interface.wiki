@@ -1,1 +1,135 @@
-Welcome to the minecraft-executor-interface wiki!
+Description
+----
+MEI is a Bukkit plugin provides ability to send commands for execution from different external sources. This allows to integrate MC server management into existing solutions. So you could execute Minecraft command from other application, such as web sites or standalone applications. MEI does not bind to specific language or platform. It uses simple HTTP protocol for communication, so you may use your favorite tool.
+ 
+Examples of using
+----
+Lest assume you have a Minecraft server and forum for community. And you want to emit some command in terminal without direct server invocation. To achieve this you simple make a simple HTTP request and tell MEI what to do
+```
+POST http://minecraft.host:9090/api {"command": "ban hacker"}
+```
+This will execute following command into Minecraft server console
+```
+ban hacker
+```
+
+You may also supply command request with conditions
+```
+POST http://minecraft.host:9090/api
+{
+  "command": "tp Simon 0, 0, 0",
+  "conditions": [
+  {
+    "condition": "user_online",
+    "value": "Simon"
+  }
+ ]
+}
+```
+
+With specified request MEI teleports player with name Simon to zero position immediately when Simon loggins to server.
+
+There is no any limitation what commands to execute. If you are able to emit some command with server console you are also may entrust this job to MEI. Even if command is provided by external plugin.
+ 
+Installation and configuration
+----
+Copy latest version of MEI plugin to your server plugins folder. On next launch of your server, MEI will generate default config file at plugins/MEI/config.yml. To change MEI behaviour just update config file and restart your server.
+ 
+Backend
+Backend is a special storage where MEI keep command for future execution. It occurs when command is supplied with condition that doesn't meet.
+ 
+To configure backend refer to backend section in configuration. There are 3 options available here.
+Memory keeps commands in JVM memory. It does not require special configuration. But use it with caution - all stored tasks will be lost on server restart
+# Memory backend configuration
+backend: "Memory"
+Filesystem keeps command in specified folder on server. Tasks will be restored even after server restart and usually suitable for small projects. This backend requires additional config section with directory option
+# Filessytem based backend configuration example
+backend: "Filesystem"
+Filesystem:
+  # Absolute path to directory where to store tasks. Make sure rights a correct
+  directory: "/opt/tasks"
+ 
+MEI will try to create specified directory on next server run.
+ 
+Sql keeps commands details into SQL server. It is suitable for big projects with centralized SQL server. This backend requires separate config section
+backend: "Sql"
+Sql:
+  # SQL connection url
+  connectionString: "jdbc:mysql://host:3306/database?useSSL=false"
+  # MySQL credentials
+  username: "login"
+  password: "password"
+  # MySQL tables names
+  tasks_table: "mei_tasks"
+  conditions_table: "mei_conditions"
+On next start MEI will create all required tables in accordance to provided configuration. If you have some empty option, just quote it with ""
+username: "login"
+password: ""
+Channels
+Channel define a method of communication with MEI. It is possible to enable several channels as well as disable communication at all. In case of channels disabling you still able to communicate with MEI internally via backend. For example, put a task files into Filesystem backend directory.
+ 
+To configure channels update Channels option
+# It is possible to provide several channels
+Channels:
+ - API
+
+# Or disable communication at all
+Channels []
+For now only API channel option is available. MEI will bring up integrated web server to listen for HTTP requests. Additional options should be supplied to make it work
+# IP address to listen to
+# If you have several network interfaces specify which one to use for communication. 0.0.0.0 will listen all available interfaces
+ipAddress: "0.0.0.0"
+# Port where to bring up a channel facility
+# Don not forget to open configured port
+port: "9090"
+
+# Channel security settings. Described detailed in Security section
+checkSigh: false
+# Token used to generate request sign.
+# CAUTION: Redefine default value with strong random value
+securityToken: "a78cde7a-5c15-46f8-9178-74fb5d8631c2"
+# A list of comma separated IPs allowed to send requests.
+# If empty all IPs are allowed
+whitelistIps: []
+
+# Api channel base path
+# Defines endpoint for API channel
+apiPath: "/api" 
+With specified configuration interface will be available at http://your-host:9090/api
+ 
+Security
+When channel is enabled it became exposed to entire network. This means that anyone may emit a command to MEI for execution. To prevent this situation MEI provides two methods of securing channels. Methods may be configured and enabled independently.
+ 
+CAUTION: By default all security mechanisms are disabled. Do not forget to review configuration before go to production.
+ 
+ 
+Whitelist IPs
+Soft method of securing you MEI communication. With this approach only IPs specified in config may push a requests for execution.
+To specify whitelist IPs update mentioned option
+# A list of comma separated IPs allowed to send requests
+whitelistIps: ["127.0.0.1", "192.168.1.2"]
+
+# If empty all IPs are allowed
+whitelistIps: []
+Sign Request
+Recommended method of securing a connection with plugin. With this approach each request should be signed with special hash.
+To make this work update your configuration
+# Force MEI to check sign
+checkSigh: true
+# Token used to generate request sign.
+# CAUTION: Redefine default value with strong random value
+securityToken: "a78cde7a-5c15-46f8-9178-74fb5d8631c2"
+CAUTION: Do not forget to change default securityToken with other security value.
+ 
+With mentioned configuration you should supply two extra headers with your HTTP request
+POST http://minecraft.host:9090/api
+Headers:
+Nonce: 1516453674
+Sign: 5/wo3v6CxL1Duw0aJTAhWQcau1nc7yYMnO659E1/k+c=
+{"command": "ban hacker"}
+Nonce is a any positive number with one limitation - it should be greater than previous sent Nonce. It is easy to use unix timestamp for this purposes. If sent Nonce is leaser or equal to previous Nonce request will be rejected.
+Sign is a Base64 encoded HmacSHA256 hash calculated with following formula
+HmacSHA256(requestBode + Nonce) calculated with securityToken from configuration
+With request above it should be
+HmacSHA256({"command": "ban hacker"}1516453674) with a78cde7a-5c15-46f8-9178-74fb5d8631c2 key
+Refer to link with details how to calculate HmacSHA256 with different languages.
