@@ -288,4 +288,4 @@ With request above it should be
 ```
 HmacSHA256({"command": "ban hacker"}1516453674) with a78cde7a-5c15-46f8-9178-74fb5d8631c2 key
 ```
-Refer to [details](http://link.org) how to calculate HmacSHA256 with different languages.
+Refer to [details](https://github.com/Invictum/minecraft-executor-interface/wiki/Examples-of-Base64-HMAC-SHA256-in-different-languages) how to calculate Base64 HmacSHA256 with different languages.
