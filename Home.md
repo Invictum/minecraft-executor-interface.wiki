@@ -156,6 +156,28 @@ apiPath: "/api"
 
 With specified configuration interface will be available at http://your-host:9090/api
 
+API HTTP Communication
+----
+`API` channel uses JSON data, so `Content-Type` header with `application/json` value should be supplied by client for all requests to MEI.
+```
+POST http://host:9090/mei
+
+Headers:
+Content-Type: application/json
+
+{
+    "command": "kill Kenny"
+}
+```
+MEI returns different HTTP codes based on command execution results
+HTTP Code | Meaning
+--------------------
+200       | Command is executed. If conditions are provided all conditions are meet
+201       | Command is not executed because of at least one condition does not meet. Task is saved for future execution
+402       | Command is not executed and will be removed. At least one condition is unknown or wrong
+403       | Request rejected because of security barrier. Client IP is not allowed or request signed wrong
+500       | Undefined error occured
+
 Full configuration examples
 ----
 All channels are disabled, `/opt/mei` directory as a Filesystem backend, postponed tasks polling interval 3- seconds
