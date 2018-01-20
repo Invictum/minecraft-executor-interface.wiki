@@ -75,7 +75,9 @@ Backend is a special storage where MEI keep commands data for future execution. 
 
 To configure backend refer to `backend` section in configuration. There are 3 options available here.
 
-**Memory** keeps commands in JVM memory. It does not require special configuration. But use it with caution - all stored tasks will be lost on server restart
+Memory
+----
+Keeps commands in JVM memory. It does not require special configuration. But use it with caution - all stored tasks will be lost on server restart
 ```
 # Memory backend configuration example
 backend: "Memory"
