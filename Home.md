@@ -83,7 +83,9 @@ Keeps commands in JVM memory. It does not require special configuration. But use
 backend: "Memory"
 ```
 
-**Filesystem** keeps command in specified folder on the server. Tasks will be restored even after server restart and usually suitable for small projects. This backend requires additional config section with `directory` option
+Filesystem
+----
+Keeps command in specified folder on the server. Tasks will be restored even after server restart and usually suitable for small projects. This backend requires additional config section with `directory` option
 ```
 # Filessytem based backend configuration example
 backend: "Filesystem"
@@ -93,7 +95,9 @@ Filesystem:
 ```
 MEI will try to create specified directory, if case of absence.
 
-**Sql** keeps commands details into SQL server. It is suitable for big projects with centralized SQL server. This backend requires separate config section
+Sql
+----
+Keeps commands details into SQL server. It is suitable for big projects with centralized SQL server. This backend requires separate config section
 ```
 backend: "Sql"
 Sql:
@@ -148,40 +152,55 @@ whitelistIps: []
 # Defines endpoint for API channel
 apiPath: "/api" 
 With specified configuration interface will be available at http://your-host:9090/api
- 
+
 Security
-When channel is enabled it became exposed to entire network. This means that anyone may emit a command to MEI for execution. To prevent this situation MEI provides two methods of securing channels. Methods may be configured and enabled independently.
- 
-CAUTION: By default all security mechanisms are disabled. Do not forget to review configuration before go to production.
- 
- 
+----
+When channel is enabled it became exposes Minecraft server to entire network. This means that anyone may emit a command to MEI for execution. To prevent this situation MEI provides two methods of securing channels. Methods may be configured and enabled independently.
+
+**CAUTION:** By default all security mechanisms are disabled. Do not forget to review configuration before go to production.
+
 Whitelist IPs
+----
 Soft method of securing you MEI communication. With this approach only IPs specified in config may push a requests for execution.
 To specify whitelist IPs update mentioned option
+```
 # A list of comma separated IPs allowed to send requests
 whitelistIps: ["127.0.0.1", "192.168.1.2"]
 
 # If empty all IPs are allowed
 whitelistIps: []
+```
+
 Sign Request
-Recommended method of securing a connection with plugin. With this approach each request should be signed with special hash.
-To make this work update your configuration
+----
+Recommended method of securing a connection with plugin. With this approach each request should be signed with special hash. To make this work update your configuration
+```
 # Force MEI to check sign
 checkSigh: true
-# Token used to generate request sign.
+# Token used to generate request sign
 # CAUTION: Redefine default value with strong random value
 securityToken: "a78cde7a-5c15-46f8-9178-74fb5d8631c2"
 CAUTION: Do not forget to change default securityToken with other security value.
- 
+```
+
 With mentioned configuration you should supply two extra headers with your HTTP request
+```
 POST http://minecraft.host:9090/api
 Headers:
 Nonce: 1516453674
 Sign: 5/wo3v6CxL1Duw0aJTAhWQcau1nc7yYMnO659E1/k+c=
 {"command": "ban hacker"}
-Nonce is a any positive number with one limitation - it should be greater than previous sent Nonce. It is easy to use unix timestamp for this purposes. If sent Nonce is leaser or equal to previous Nonce request will be rejected.
-Sign is a Base64 encoded HmacSHA256 hash calculated with following formula
-HmacSHA256(requestBode + Nonce) calculated with securityToken from configuration
+```
+
+`Nonce` is a any positive number with one limitation - it should be greater than previous sent `Nonce`. It is easy to use unix timestamp for this purposes, but actually it up to client to choose `Nonce` selecting logic. If sent `Nonce` is leaser or equal to previous one request will be rejected.
+
+`Sign` is a **Base64** encoded **HmacSHA256** hash calculated with securityToken
+```
+HmacSHA256(requestBody + Nonce) calculated with securityToken from configuration
+```
+
 With request above it should be
+```
 HmacSHA256({"command": "ban hacker"}1516453674) with a78cde7a-5c15-46f8-9178-74fb5d8631c2 key
-Refer to link with details how to calculate HmacSHA256 with different languages.
+```
+Refer to [details](http://link.org) how to calculate HmacSHA256 with different languages.
