@@ -1,6 +1,6 @@
 # Table of Contents
 1. [Example](#Description)
-2. [Examples of using](#Examples-of-using)
+2. [Examples of using](#examples-of-using)
 3. [Third Example](#third-example)
 
 Description
