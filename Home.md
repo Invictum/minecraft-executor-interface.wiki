@@ -132,6 +132,7 @@ Channels []
 ```
 
 For now only `API` channel option is available. MEI will bring up integrated web server to listen for HTTP requests. Additional options should be supplied to make it work
+```
 # IP address to listen to
 # If you have several network interfaces specify which one to use for communication. 0.0.0.0 will listen all available interfaces
 ipAddress: "0.0.0.0"
@@ -150,9 +151,70 @@ whitelistIps: []
 
 # Api channel base path
 # Defines endpoint for API channel
-apiPath: "/api" 
+apiPath: "/api"
+```
+
 With specified configuration interface will be available at http://your-host:9090/api
 
+Full configuration examples
+----
+All channels are disabled, `/opt/mei` directory as a Filesystem backend, postponed tasks polling interval 3- seconds
+```
+# Backend setup
+backend: "Filesystem"
+Filesystem:
+  directory: "/opt/mei"
+
+# Disabled all communication channels
+Channels: []
+
+# Postponed execution setup
+interval: 30000
+```
+
+API channel enabled and available at http://host:10000/mei, only requests from 127.0.0.1 is allowed, Memory backend as a backend
+```
+# Backend
+backend: "Memory"
+
+# Channels setup
+Channels:
+ - "API"
+
+# Network config 
+ipAddress: "0.0.0.0"
+port: "10000"
+apiPath: "/mei"
+
+# Security
+checkSigh: false
+securityToken: "a78cde7a-5c15-46f8-9178-74fb5d8631c2"
+whitelistIps: ["127.0.0.1"]
+
+# Other settings
+interval: 60000
+```
+
+MySQL database backend, API channel with request sign check security
+```
+# Backend setup
+backend: "Sql"
+Sql:
+  connectionString: "jdbc:mysql://sql-host:3306/database?useSSL=false"
+  username: "login"
+  password: "password"
+  tasks_table: "mei_tasks"
+  conditions_table: "mei_conditions"
+
+# Channels setup
+Channels:
+ - "API"
+
+# Security settings
+checkSigh: true
+securityToken: "a78cde7a-5c15-46f8-9178-74fb5d8631c2"
+whitelistIps: []
+```
 Security
 ----
 When channel is enabled it became exposes Minecraft server to entire network. This means that anyone may emit a command to MEI for execution. To prevent this situation MEI provides two methods of securing channels. Methods may be configured and enabled independently.
