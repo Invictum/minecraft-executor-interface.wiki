@@ -70,22 +70,28 @@ Installation and configuration
 Copy latest version of MEI plugin to your server plugins directory. On next launch of your server, MEI will generate default config file at `plugins/MEI/config.yml`. To change MEI behaviour just update config file and restart your server.
  
 ### Backend
-Backend is a special storage where MEI keep command for future execution. It occurs when command is supplied with condition that doesn't meet.
+Backend is a special storage where MEI keep commands data for future execution. It occurs when command is supplied with condition that doesn't meet.
 
-To configure backend refer to backend section in configuration. There are 3 options available here.
-Memory keeps commands in JVM memory. It does not require special configuration. But use it with caution - all stored tasks will be lost on server restart
-# Memory backend configuration
+To configure backend refer to `backend` section in configuration. There are 3 options available here.
+
+**Memory** keeps commands in JVM memory. It does not require special configuration. But use it with caution - all stored tasks will be lost on server restart
+```
+# Memory backend configuration example
 backend: "Memory"
-Filesystem keeps command in specified folder on server. Tasks will be restored even after server restart and usually suitable for small projects. This backend requires additional config section with directory option
+```
+
+**Filesystem** keeps command in specified folder on the server. Tasks will be restored even after server restart and usually suitable for small projects. This backend requires additional config section with `directory` option
+```
 # Filessytem based backend configuration example
 backend: "Filesystem"
 Filesystem:
   # Absolute path to directory where to store tasks. Make sure rights a correct
   directory: "/opt/tasks"
+```
+MEI will try to create specified directory, if case of absence.
  
-MEI will try to create specified directory on next server run.
- 
-Sql keeps commands details into SQL server. It is suitable for big projects with centralized SQL server. This backend requires separate config section
+**Sql** keeps commands details into SQL server. It is suitable for big projects with centralized SQL server. This backend requires separate config section
+```
 backend: "Sql"
 Sql:
   # SQL connection url
@@ -96,10 +102,16 @@ Sql:
   # MySQL tables names
   tasks_table: "mei_tasks"
   conditions_table: "mei_conditions"
+```
+
 On next start MEI will create all required tables in accordance to provided configuration. If you have some empty option, just quote it with ""
+```
 username: "login"
 password: ""
+```
+
 Channels
+----
 Channel define a method of communication with MEI. It is possible to enable several channels as well as disable communication at all. In case of channels disabling you still able to communicate with MEI internally via backend. For example, put a task files into Filesystem backend directory.
  
 To configure channels update Channels option
