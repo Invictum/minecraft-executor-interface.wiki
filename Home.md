@@ -170,8 +170,9 @@ Content-Type: application/json
 }
 ```
 MEI returns different HTTP codes based on command execution results
+
 HTTP Code | Meaning
---------------------
+----------|---------
 200       | Command is executed. If conditions are provided all conditions are meet
 201       | Command is not executed because of at least one condition does not meet. Task is saved for future execution
 402       | Command is not executed and will be removed. At least one condition is unknown or wrong
