@@ -32,8 +32,27 @@ POST http://minecraft.host:9090/api
 
 With specified request MEI teleports player with name Simon to zero position immediately when Simon loggins to server.
 
+It is possible to specify several command conditions
+```
+POST http://minecraft.host:9090/api
+{
+  "command": "tp Simon 0, 0, 0",
+  "conditions": [
+  {
+    "condition": "user_online",
+    "value": "Simon"
+  },
+  {
+    "condition": "user_count",
+    "value": "2"
+  }
+ ]
+}
+```
+This will teleport Simon to zero position in case if he is online and there are 2 players online in total. Refer to Condition sections for more details.
+
 There is no any limitation what commands to execute. If you are able to emit some command with server console you are also may entrust this job to MEI. Even if command is provided by external plugin.
- 
+
 Installation and configuration
 ----
 Copy latest version of MEI plugin to your server plugins folder. On next launch of your server, MEI will generate default config file at plugins/MEI/config.yml. To change MEI behaviour just update config file and restart your server.
