@@ -5,6 +5,15 @@ Table of Contents
 3. [Conditions](#conditions)
 4. [Installation and Configuration](#installation-and-configuration)
 5. [Backend](#backend)
+6. [Memory](#memory)
+7. [Filesystem](#filesystem)
+8. [SQL](#sql)
+9. [Channels](#channels)
+10. [API HTTP Communication](#api-http-communication)
+11. [Full configuration examples](#full-configuration-examples)
+12. [Security](#security)
+13. [Whitelist IPs](#whitelist-ips)
+14. [Sign Request](#sign-request)
 
 Description
 ----
@@ -63,7 +72,34 @@ There is no any limitation what commands to execute. If you are able to emit som
 
 Conditions
 ----
-TBD
+Allows to configure clauses when command should be executed. It allows to trigger events automatically and it is up to server administrator how to combine commands and conditions.
+
+To apply condition to command `conditions` attribute should be added to reuest
+```
+POST http://minecraft.host:9090/api
+{
+  "command": "tp Simon 0, 0, 0",
+  "conditions": [
+  {
+    // Condition key
+    "condition": "user_online",
+    // Condition value
+    "value": "Simon"
+  }
+ ]
+}
+```
+
+It is possible to supply several conditions with the same key, but with different values. If two or more conditions are fully equals, they will be invoked as one.
+
+Condition key    | Value type       | Meaning
+-----------------|------------------|-----------
+game_time        | positive integer | Game time in ticks, equals in game `/time` command. Event will occur on specific game daytime
+server_time      | positive integer | Hosts time in UNIX timestamp. Occur if current time grater than specified value
+user_count       | positive integer | Matches on exact number of players online
+user_online      | string           | Matches on mentioned player name
+
+It is planned that list of available conditions will be expanded in future releases.
 
 Installation and configuration
 ----
@@ -271,21 +307,28 @@ CAUTION: Do not forget to change default securityToken with other security valu
 With mentioned configuration you should supply two extra headers with your HTTP request
 ```
 POST http://minecraft.host:9090/api
+
 Headers:
+Content-Type: application/json
 Nonce: 1516453674
 Sign: 5/wo3v6CxL1Duw0aJTAhWQcau1nc7yYMnO659E1/k+c=
-{"command": "ban hacker"}
+
+{
+    "command": "kill Kenny"
+}
 ```
 
-`Nonce` is a any positive number with one limitation - it should be greater than previous sent `Nonce`. It is easy to use unix timestamp for this purposes, but actually it up to client to choose `Nonce` selecting logic. If sent `Nonce` is leaser or equal to previous one request will be rejected.
+`Nonce` is an any positive integer with one limitation - it should be greater than previous sent `Nonce`. It is easy to use UNIX timestamp for this purposes, but actually it up to client to choose `Nonce` selecting logic.
+
+If sent `Nonce` is leaser or equal to previous one request will be rejected.
 
 `Sign` is a **Base64** encoded **HmacSHA256** hash calculated with securityToken
 ```
-HmacSHA256(requestBody + Nonce) calculated with securityToken from configuration
+HmacSHA256(requestBody + Nonce) calculated with securityToken from configuration file
 ```
 
 With request above it should be
 ```
-HmacSHA256({"command": "ban hacker"}1516453674) with a78cde7a-5c15-46f8-9178-74fb5d8631c2 key
+HmacSHA256({"command": "kill Kenny"}1516453674) with a78cde7a-5c15-46f8-9178-74fb5d8631c2 key
 ```
 Refer to [details](https://github.com/Invictum/minecraft-executor-interface/wiki/Examples-of-Base64-HMAC-SHA256-in-different-languages) how to calculate Base64 HmacSHA256 with different languages.
