@@ -55,9 +55,13 @@ POST http://minecraft.host:9090/api
  ]
 }
 ```
-This will teleport Simon to zero position in case if he is online and there are 2 players online in total. Refer to Condition sections for more details.
+This will teleport Simon to zero position in case if he is online and there are 2 players online in total. Refer to [Condition](#condition) section for more details.
 
 There is no any limitation what commands to execute. If you are able to emit some command with server console you are also may entrust this job to MEI. Even if command is provided by external plugin.
+
+Condition
+----
+TBD
 
 Installation and configuration
 ----
