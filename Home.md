@@ -1,12 +1,15 @@
 Description
 ----
 MEI is a Bukkit plugin provides ability to send commands for execution from different external sources. This allows to integrate MC server management into existing solutions. So you could execute Minecraft command from other application, such as web sites or standalone applications. MEI does not bind to specific language or platform. It uses simple HTTP protocol for communication, so you may use your favorite tool.
- 
+
 Examples of using
 ----
 Lest assume you have a Minecraft server and forum for community. And you want to emit some command in terminal without direct server invocation. To achieve this you simple make a simple HTTP request and tell MEI what to do
 ```
-POST http://minecraft.host:9090/api {"command": "ban hacker"}
+POST http://minecraft.host:9090/api
+{
+    "command": "ban hacker"
+}
 ```
 This will execute following command into Minecraft server console
 ```
