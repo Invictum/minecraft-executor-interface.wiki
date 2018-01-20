@@ -68,8 +68,9 @@ TBD
 Installation and configuration
 ----
 Copy latest version of MEI plugin to your server plugins directory. On next launch of your server, MEI will generate default config file at `plugins/MEI/config.yml`. To change MEI behaviour just update config file and restart your server.
- 
-### Backend
+
+Backend
+----
 Backend is a special storage where MEI keep commands data for future execution. It occurs when command is supplied with condition that doesn't meet.
 
 To configure backend refer to `backend` section in configuration. There are 3 options available here.
@@ -89,7 +90,7 @@ Filesystem:
   directory: "/opt/tasks"
 ```
 MEI will try to create specified directory, if case of absence.
- 
+
 **Sql** keeps commands details into SQL server. It is suitable for big projects with centralized SQL server. This backend requires separate config section
 ```
 backend: "Sql"
@@ -112,16 +113,19 @@ password: ""
 
 Channels
 ----
-Channel define a method of communication with MEI. It is possible to enable several channels as well as disable communication at all. In case of channels disabling you still able to communicate with MEI internally via backend. For example, put a task files into Filesystem backend directory.
+Channel define a method of communication with MEI. It is possible to enable several channels as well as disable communication at all. In case of channels disabling you still able to communicate with MEI internally via backend. For example, put a task files into `Filesystem` backend directory.
  
-To configure channels update Channels option
+To configure channels update `Channels` option in plugin configuration file
+```
 # It is possible to provide several channels
 Channels:
  - API
 
 # Or disable communication at all
 Channels []
-For now only API channel option is available. MEI will bring up integrated web server to listen for HTTP requests. Additional options should be supplied to make it work
+```
+
+For now only `API` channel option is available. MEI will bring up integrated web server to listen for HTTP requests. Additional options should be supplied to make it work
 # IP address to listen to
 # If you have several network interfaces specify which one to use for communication. 0.0.0.0 will listen all available interfaces
 ipAddress: "0.0.0.0"
