@@ -17,4 +17,5 @@ echo base64_encode($s);
 ```
 
 **Other languages**
+
 Refer to original source available [here](https://www.jokecamp.com/blog/examples-of-creating-base64-hashes-using-hmac-sha256-in-different-languages)
